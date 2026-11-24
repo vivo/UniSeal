@@ -1,0 +1,22 @@
+"""Constants for Unicode tag encoding."""
+
+TAG_OFFSET = 0xE0000
+ASCII_MIN = 0x20
+ASCII_MAX = 0x7E
+
+TAG_MIN = TAG_OFFSET + ASCII_MIN
+TAG_MAX = TAG_OFFSET + ASCII_MAX
+
+DIGIT_ASCII_MIN = 0x30
+DIGIT_ASCII_MAX = 0x39
+DIGIT_TAG_MIN = TAG_OFFSET + DIGIT_ASCII_MIN
+DIGIT_TAG_MAX = TAG_OFFSET + DIGIT_ASCII_MAX
+
+
+B64_ASCII_CHARS = frozenset(
+  set(range(0x41, 0x5B))
+  | set(range(0x61, 0x7B))
+  | set(range(0x30, 0x3A))
+  | {0x2B, 0x2F, 0x3D}
+)
+B64_TAG_CODEPOINTS = frozenset(TAG_OFFSET + c for c in B64_ASCII_CHARS)

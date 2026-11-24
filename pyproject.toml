@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uniseal-core"
+version = "0.3.0"
+description = "Reference implementation for UniSeal text watermarking"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/gongzhimin/UniSeal"
+
+[project.optional-dependencies]
+gemma4 = ["tokenizers>=0.21"]
+gemma2 = ["sentencepiece>=0.2"]
+tiktoken = ["tiktoken>=0.7"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["unimark*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"unimark.tokenizers" = ["assets/gemma4/*", "assets/gemma2/*", "assets/tiktoken/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
