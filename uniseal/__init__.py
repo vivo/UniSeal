@@ -24,7 +24,7 @@ from .exceptions import (
     InvalidVSCodepointError,
     PayloadTooLargeError,
     TruncatedChunkError,
-    UnimarkError,
+    UniSealError,
     UnsupportedVersionError,
 )
 from .extract import (
@@ -67,7 +67,7 @@ __all__ = [
     "resolve_codec",
     "list_codecs",
     "DEFAULT_CODEC",
-    "UnimarkError",
+    "UniSealError",
     "InvalidVSCodepointError",
     "InvalidMagicError",
     "UnsupportedVersionError",

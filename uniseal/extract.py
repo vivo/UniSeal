@@ -15,7 +15,7 @@ from .chunk import (
 )
 from .codecs import resolve_codec, DEFAULT_CODEC
 from .codecs.base import Segment
-from .exceptions import UnimarkError
+from .exceptions import UniSealError
 
 
 class ExtractionResult:
@@ -306,7 +306,7 @@ def _build_result(seg, codec_name):
     decode_error = None
     try:
         raw_bytes = codec.decode(seg.carrier)
-    except (UnimarkError, ValueError) as e:
+    except (UniSealError, ValueError) as e:
         decode_error = str(e)
 
     if raw_bytes is None and lenient_decode:
@@ -340,7 +340,7 @@ def _build_result(seg, codec_name):
         try:
             cid_chunk = ContentIdentifierChunk.from_bytes(raw_bytes)
             identifier = cid_chunk.identifier
-        except (UnimarkError, ValueError):
+        except (UniSealError, ValueError):
             status = "corrupted"
             errors.append(("PARSE_ERROR", 'Could not build a ContentIdentifier'))
 
@@ -374,7 +374,7 @@ def extract_chunks(text, codec=DEFAULT_CODEC):
         try:
             data = codec_obj.decode(seg.carrier)
             cid_chunk = ContentIdentifierChunk.from_bytes(data)
-        except (UnimarkError, ValueError):
+        except (UniSealError, ValueError):
             continue
 
         if cid_chunk in seen:
@@ -395,7 +395,7 @@ def count_chunks(text, codec=DEFAULT_CODEC):
         try:
             data = codec_obj.decode(seg.carrier)
             cid_chunk = ContentIdentifierChunk.from_bytes(data)
-        except (UnimarkError, ValueError):
+        except (UniSealError, ValueError):
             continue
 
         if cid_chunk in counts:

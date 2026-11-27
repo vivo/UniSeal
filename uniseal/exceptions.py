@@ -1,31 +1,31 @@
 """Exceptions raised by the reference implementation."""
 
 
-class UnimarkError(Exception):
+class UniSealError(Exception):
     """Base exception for UniSeal errors."""
     pass
 
 
-class InvalidVSCodepointError(UnimarkError):
+class InvalidVSCodepointError(UniSealError):
     """A variation selector falls outside the carrier alphabet."""
     pass
 
 
-class InvalidMagicError(UnimarkError):
+class InvalidMagicError(UniSealError):
     """The identifier chunk has an invalid magic prefix."""
     pass
 
 
-class UnsupportedVersionError(UnimarkError):
+class UnsupportedVersionError(UniSealError):
     """The identifier chunk version is unsupported."""
     pass
 
 
-class TruncatedChunkError(UnimarkError):
+class TruncatedChunkError(UniSealError):
     """The input does not contain a complete identifier chunk."""
     pass
 
 
-class PayloadTooLargeError(UnimarkError):
+class PayloadTooLargeError(UniSealError):
     """The payload is longer than the one-byte length field can represent."""
     pass

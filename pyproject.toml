@@ -21,11 +21,11 @@ tiktoken = ["tiktoken>=0.7"]
 test = ["pytest>=7"]
 
 [tool.setuptools.packages.find]
-include = ["unimark*"]
+include = ["uniseal*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"unimark.tokenizers" = ["assets/gemma4/*", "assets/gemma2/*", "assets/tiktoken/*"]
+"uniseal.tokenizers" = ["assets/gemma4/*", "assets/gemma2/*", "assets/tiktoken/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

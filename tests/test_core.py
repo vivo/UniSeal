@@ -2,9 +2,10 @@
 
 import pytest
 
-from unimark import (ContentIdentifier, ContentIdentifierChunk, embed, embed_stream,
-                     extract, extract_chunks, list_codecs, resolve_codec, strip_watermark)
-from unimark.tokenizers import get_tokenizer, list_tokenizers
+from uniseal import (ContentIdentifier, ContentIdentifierChunk, UniSealError, embed,
+                     embed_stream, extract, extract_chunks, list_codecs, resolve_codec,
+                     strip_watermark)
+from uniseal.tokenizers import get_tokenizer, list_tokenizers
 
 CODECS = ("ascii_tag", "vs", "zwc")
 
@@ -15,6 +16,7 @@ def identifier():
 
 
 def test_public_scope():
+    assert issubclass(UniSealError, Exception)
     assert tuple(list_codecs()) == CODECS
     assert set(list_tokenizers()) == {"cl100k", "o200k", "gemma2", "gemma4"}
     with pytest.raises(FileNotFoundError):

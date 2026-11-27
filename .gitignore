@@ -13,6 +13,6 @@ hf_token.txt
 tokenizer.json
 tokenizer.model
 *.tiktoken
-!unimark/tokenizers/assets/gemma4/tokenizer.json
-!unimark/tokenizers/assets/gemma2/tokenizer.model
-!unimark/tokenizers/assets/tiktoken/*.tiktoken
+!uniseal/tokenizers/assets/gemma4/tokenizer.json
+!uniseal/tokenizers/assets/gemma2/tokenizer.model
+!uniseal/tokenizers/assets/tiktoken/*.tiktoken

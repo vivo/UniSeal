@@ -1,7 +1,8 @@
 # UniSeal: Post-hoc Invisible Unicode Watermarking for AI-Generated Text
 
-**Zhimin Gong, Zhiyuan Hu, Huijun Chen, and Jinghui Lu**  
-vivo Mobile Communication Co., Ltd. · ACDSA 2027
+**Zhimin Gong, Zhiyuan Hu, Huijun Chen, and Jinghui Lu**<sup>*</sup><br>
+vivo Mobile Communication Co., Ltd. · ACDSA 2027<br>
+<sup>*</sup> Corresponding author
 
 ## Overview
 
@@ -22,29 +23,33 @@ python -m pip install .
 ```
 
 ```python
-from unimark import embed, extract, gen_mark
+from uniseal import embed, extract, gen_mark
 
 text = "This is a public demonstration. " * 20
 codec = "vs"
 mark = gen_mark(provider=1, model="demo", codec=codec)
-marked, _ = embed(text, mark)
+marked, spans = embed(text, mark, threshold=200, min_tokens=200)
 identifiers = extract(marked, codec=codec)
 
+assert len(spans) > 1
 assert identifiers and identifiers[0].model == "demo"
 ```
 
-Use the same `codec` for embedding and extraction: `zwc`, `vs`, or `ascii_tag`. The core method uses only the Python standard library. By default, the minimum length and insertion spacing thresholds are both 200 Unicode code points. Version 1 validates the identifier structure; it does not authenticate the text that contains it.
+Use the same `codec` for embedding and extraction: `zwc`, `vs`, or `ascii_tag`. The core method uses only the Python standard library.
+
+- `min_tokens`: Minimum input length. Shorter text is left unmarked.
+- `threshold`: Spacing threshold. A boundary is eligible once the count since the start or last selected boundary exceeds this value. A final copy can be added at the end even if the remaining text is shorter.
 
 ### Optional tokenizers
 
-The repository includes four tokenizer assets under [`unimark/tokenizers/assets/`](unimark/tokenizers/assets/). Install the optional backends only if you need these adapters:
+The repository includes four tokenizer assets under [`uniseal/tokenizers/assets/`](uniseal/tokenizers/assets/). Install the optional backends only if you need these adapters:
 
 ```bash
 python -m pip install ".[gemma4,gemma2,tiktoken]"
 ```
 
 ```python
-from unimark.tokenizers import get_tokenizer
+from uniseal.tokenizers import get_tokenizer
 
 gemma = get_tokenizer("gemma4")
 o200k = get_tokenizer("o200k")
@@ -56,20 +61,30 @@ The other adapter names are `gemma2` and `cl100k`. The default asset lookup work
 
 We evaluated UniSeal on 1,500 samples across five languages. We tested three carriers: zero-width characters (ZWC), variation selectors (VS), and Unicode tag characters (Tag). Each carrier uses a different set of Unicode characters to encode the same identifier.
 
-Finding a watermark does not mean the identifier is intact. We report **detection** when a recognizable watermark segment survives and **complete recovery** when the expected identifier is extracted in full.
+### Tokenization consistency
 
-| Tested condition | Watermark detection | Complete identifier recovery |
-| --- | --- | --- |
-| Deletion | 100% at the tested deletion levels | Near zero at 30% deletion |
-| Localized editing | At least 99.9% | At least 99.1% |
-| Unicode normalization (NFC, NFD, NFKC, NFKD) | 100% for all three carriers | 100% for all three carriers |
-| Removal of default-ignorable code points | 0% for all three carriers | 0% for all three carriers |
+Adding the watermark did not change the token boundaries of visible text in any of the 500 medium-length samples tested. Tokenization consistency (TC) was 1.0 for all three carriers with both Gemma 4 and o200k.
 
-![Complete recovery rates under deletion and when excerpts from two marked texts are concatenated](assets/complete-recovery.png)
+![Tokenization consistency of 1.0 for all tested languages and carriers with Gemma 4 and o200k](assets/tokenization-consistency.png)
 
-*Complete recovery under deletion (left) and after concatenating excerpts from two marked texts (right).*
+### Detection and recovery
 
-This repository contains the reference implementation, not the evaluation datasets or experiment runners.
+**Detection** means a watermark was found. **Full recovery** means the entire identifier was extracted.
+
+| Operation | Detection | Full recovery |
+| --- | ---: | ---: |
+| Deletion | 100% | ≈0% at 30% deletion |
+| Local edits | ≥99.9% | ≥99.1% |
+| Unicode normalization | 100% | 100% |
+| Strip default-ignorable characters | 0% | 0% |
+
+Deletion levels ranged from 5% to 30%. The Unicode tests covered all three carriers and four normalization forms (NFC, NFD, NFKC, and NFKD).
+
+### Local timing
+
+On the test desktop, median batch embedding took about 0.17 ms per call for long texts. Median strict extraction took 0.27–0.39 ms on marked text and 0.14–0.20 ms on paired unmarked text. These timings exclude encoding, I/O, and network access.
+
+![Median local time by text length for batch embedding and strict extraction](assets/embed-extract-timing.png)
 
 ## Citation
 
