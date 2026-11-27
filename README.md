@@ -1,15 +1,15 @@
 # UniSeal: Post-hoc Invisible Unicode Watermarking for AI-Generated Text
 
-**Zhimin Gong, Zhiyuan Hu, Huijun Chen, and Jinghui Lu**<sup>*</sup><br>
-vivo Mobile Communication Co., Ltd. · ACDSA 2027<br>
-<sup>*</sup> Corresponding author
+**Zhimin Gong, Zhiyuan Hu, Huijun Chen, and Jinghui Lu †**<br>
+vivo Mobile Communication Co., Ltd. ACDSA 2027<br>
+† Corresponding author
 
 ## Overview
 
 AI system operators using black-box models receive generated text without access to the generation process. UniSeal adds a machine-readable provenance identifier after generation, without changing the model or its decoding process. It encodes the identifier in invisible Unicode characters and inserts repeat copies at text boundaries. A verifier can recover the identifier from a fragment that retains an intact block.
 
 <p align="center">
-  <img src="assets/uniseal-system-model.png" width="800" alt="UniSeal system model: a model generates text, an operator applies the watermark, and a verifier checks a shared fragment">
+  <img src="assets/uniseal-system-model.png" width="100%" alt="UniSeal system model: a model generates text, an operator applies the watermark, and a verifier checks a shared fragment">
 </p>
 
 *UniSeal system model. The operator marks generated text before sharing. A verifier can later inspect a fragment without access to the original model or service.*
@@ -66,7 +66,7 @@ We evaluated UniSeal on 1,500 samples across five languages. We tested three car
 Adding the watermark did not change the token boundaries of visible text in any of the 500 medium-length samples tested. Tokenization consistency (TC) was 1.0 for all three carriers with both Gemma 4 and o200k.
 
 <p align="center">
-  <img src="assets/tokenization-consistency.png" width="60%" alt="Tokenization consistency of 1.0 for all tested languages and carriers with Gemma 4 and o200k">
+  <img src="assets/tokenization-consistency.png" width="50%" alt="Tokenization consistency of 1.0 for all tested languages and carriers with Gemma 4 and o200k">
 </p>
 
 ### Detection and recovery
@@ -87,7 +87,7 @@ Deletion levels ranged from 5% to 30%. The Unicode tests covered all three carri
 On the test desktop, median batch embedding took about 0.17 ms per call for long texts. Median strict extraction took 0.27–0.39 ms on marked text and 0.14–0.20 ms on paired unmarked text. These timings exclude encoding, I/O, and network access.
 
 <p align="center">
-  <img src="assets/embed-extract-timing.png" width="60%" alt="Median local time by text length for batch embedding and strict extraction">
+  <img src="assets/embed-extract-timing.png" width="50%" alt="Median local time by text length for batch embedding and strict extraction">
 </p>
 
 ## Citation
