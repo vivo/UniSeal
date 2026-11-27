@@ -65,7 +65,9 @@ We evaluated UniSeal on 1,500 samples across five languages. We tested three car
 
 Adding the watermark did not change the token boundaries of visible text in any of the 500 medium-length samples tested. Tokenization consistency (TC) was 1.0 for all three carriers with both Gemma 4 and o200k.
 
-![Tokenization consistency of 1.0 for all tested languages and carriers with Gemma 4 and o200k](assets/tokenization-consistency.png)
+<p align="center">
+  <img src="assets/tokenization-consistency.png" width="60%" alt="Tokenization consistency of 1.0 for all tested languages and carriers with Gemma 4 and o200k">
+</p>
 
 ### Detection and recovery
 
@@ -84,7 +86,9 @@ Deletion levels ranged from 5% to 30%. The Unicode tests covered all three carri
 
 On the test desktop, median batch embedding took about 0.17 ms per call for long texts. Median strict extraction took 0.27–0.39 ms on marked text and 0.14–0.20 ms on paired unmarked text. These timings exclude encoding, I/O, and network access.
 
-![Median local time by text length for batch embedding and strict extraction](assets/embed-extract-timing.png)
+<p align="center">
+  <img src="assets/embed-extract-timing.png" width="60%" alt="Median local time by text length for batch embedding and strict extraction">
+</p>
 
 ## Citation
 

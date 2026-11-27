@@ -12,7 +12,7 @@ license = {file = "LICENSE"}
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/gongzhimin/UniSeal"
+Repository = "https://github.com/vivo/UniSeal"
 
 [project.optional-dependencies]
 gemma4 = ["tokenizers>=0.21"]
