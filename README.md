@@ -1,7 +1,7 @@
 # UniSeal: Post-hoc Invisible Unicode Watermarking for AI-Generated Text
 
-**Zhimin Gong, Zhiyuan Hu, Huijun Chen, and Jinghui Lu †**
-vivo Mobile Communication Co., Ltd. · ACDSA 2027
+**Zhimin Gong, Zhiyuan Hu, Huijun Chen, and Jinghui Lu †**\
+vivo Mobile Communication Co., Ltd. · ACDSA 2027\
 † Corresponding author
 
 ## Overview
@@ -131,9 +131,7 @@ for piece, spans in embed_stream(chunks, mark, threshold=200, min_tokens=200):
 
 ### Optional tokenizers
 
-UniSeal supports optional tokenizers to align watermark placement with model-specific token boundaries and control embedding intervals by token count.
-
-The [bundled tokenizer assets](uniseal/tokenizers/assets/) support `gemma4`, `gemma2`, `o200k`, and `cl100k`. Install the optional backends from the repository root:
+UniSeal supports optional tokenizers to align watermark placement with model-specific token boundaries and control embedding intervals by token count. The [bundled tokenizer assets](uniseal/tokenizers/assets/) support `gemma4`, `gemma2`, `o200k`, and `cl100k`. Install the optional backends from the repository root:
 
 ```bash
 python -m pip install ".[gemma4,gemma2,tiktoken]"
