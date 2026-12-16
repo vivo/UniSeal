@@ -2,13 +2,11 @@
 
 ## Supported Versions
 
-Security updates for UniSeal are provided for the latest version
-on the `main` branch.
+Security reports should be based on the latest version of UniSeal on the `main` branch.
 
 ## Reporting a Vulnerability
 
-If you discover a potential security vulnerability in UniSeal,
-please report it privately to **security@vivo.com**.
+If you discover a potential security vulnerability in UniSeal, please report it privately to **security@vivo.com**.
 
 Please include the following information whenever possible:
 
@@ -17,10 +15,8 @@ Please include the following information whenever possible:
 - Steps to reproduce the issue
 - Relevant supporting information
 
-Please do not disclose security vulnerabilities through public
-GitHub issues or pull requests.
+Please do not disclose security vulnerabilities through public GitHub issues or pull requests.
 
-For more information about vulnerability reporting and handling,
-please refer to the [vivo Security Center](https://www.vivo.com/en/security).
+For more information about vulnerability reporting and handling, please refer to the [vivo Security Center](https://www.vivo.com/en/security).
 
 Thank you for helping improve the security of UniSeal.
