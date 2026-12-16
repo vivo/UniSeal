@@ -2,20 +2,25 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Security updates for UniSeal are provided for the latest version
+on the `main` branch.
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you discover a potential security vulnerability in UniSeal,
+please report it privately to **security@vivo.com**.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Please include the following information whenever possible:
+
+- Affected version or commit
+- Description of the vulnerability and its potential impact
+- Steps to reproduce the issue
+- Relevant supporting information
+
+Please do not disclose security vulnerabilities through public
+GitHub issues or pull requests.
+
+For more information about vulnerability reporting and handling,
+please refer to the [vivo Security Center](https://www.vivo.com/en/security).
+
+Thank you for helping improve the security of UniSeal.
